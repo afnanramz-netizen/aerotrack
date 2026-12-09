@@ -1,0 +1,30 @@
+# dependencies
+/node_modules
+node_modules/
+
+# next.js
+/.next/
+.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# build output
+dist/
+build/
+
+# environment: never commit real credentials, keys, or service-role secrets.
+# The broad .env.* rule catches every variant (.env.local, .env.production,
+# etc.); the negation below is the one deliberate exception, since
+# .env.example only ever holds blank placeholders.
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+npm-debug.log*
+/coverage
+
+# downloaded source data for the airport index
+/scripts/.cache/
