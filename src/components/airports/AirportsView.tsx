@@ -25,6 +25,7 @@ import {
 } from '@/lib/units';
 import { decodeAircraft, isWireRow } from '@/lib/wire';
 
+import { AirportWatchButton } from '../watchlist/AirportWatchButton';
 import { Button, ButtonLink } from '../ui/Button';
 import { Tabs } from '../ui/controls';
 import { Chip, EmptyState, ErrorState, LoadingBlock, Spinner } from '../ui/feedback';
@@ -197,10 +198,11 @@ function AirportDetail({ airport, onBack }: { airport: Airport; onBack: () => vo
             </div>
           ) : null}
         </dl>
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap gap-2">
           <ButtonLink href={`/?airport=${airport.icao}`} variant="primary" size="sm">
             Open on the map
           </ButtonLink>
+          <AirportWatchButton airportCode={airport.icao} airportName={airport.name} />
         </div>
       </header>
 

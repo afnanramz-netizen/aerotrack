@@ -29,11 +29,13 @@ import {
   type UnitSystem,
 } from '@/lib/units';
 
+import { WatchButton } from '../watchlist/WatchButton';
 import { LineChart } from '../dashboard/charts';
 import { Button, IconButton } from '../ui/Button';
 import { Tabs } from '../ui/controls';
 import { Chip, EmptyState, ErrorState, LoadingBlock } from '../ui/feedback';
-import { ChevronIcon, CloseIcon, ShareIcon } from '../ui/icons';
+import { ChevronIcon, CloseIcon, EmbedIcon, ShareIcon } from '../ui/icons';
+import { EmbedModal } from './EmbedModal';
 import { FavoriteButton } from './FavoriteButton';
 import { FlightCardModal } from './FlightCardModal';
 import { InstrumentCluster } from './Instruments';
@@ -62,6 +64,7 @@ export function FlightPanel(props: FlightPanelProps) {
   const [tab, setTab] = useState<PanelTab>('live');
   const [expanded, setExpanded] = useState(false);
   const [showCard, setShowCard] = useState(false);
+  const [showEmbed, setShowEmbed] = useState(false);
   const idPrefix = useId();
 
   const title = aircraft !== null ? displayCallsign(aircraft) : selectedId.toUpperCase();
@@ -98,9 +101,15 @@ export function FlightPanel(props: FlightPanelProps) {
             </p>
           </div>
           {aircraft !== null ? <FavoriteButton aircraft={aircraft} /> : null}
+          {aircraft !== null ? <WatchButton aircraft={aircraft} /> : null}
           {aircraft !== null ? (
             <IconButton label="Export flight card" onClick={() => setShowCard(true)}>
               <ShareIcon size={18} />
+            </IconButton>
+          ) : null}
+          {aircraft !== null ? (
+            <IconButton label="Embed flight" onClick={() => setShowEmbed(true)}>
+              <EmbedIcon size={18} />
             </IconButton>
           ) : null}
           <IconButton label="Close flight details" onClick={onClose}>
@@ -180,6 +189,7 @@ export function FlightPanel(props: FlightPanelProps) {
       {showCard && aircraft !== null ? (
         <FlightCardModal aircraft={aircraft} units={units} onClose={() => setShowCard(false)} />
       ) : null}
+      {showEmbed && aircraft !== null ? <EmbedModal aircraft={aircraft} onClose={() => setShowEmbed(false)} /> : null}
     </aside>
   );
 }

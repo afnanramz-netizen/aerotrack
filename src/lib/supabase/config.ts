@@ -30,7 +30,7 @@ export function isSupabaseConfigured(): boolean {
 }
 
 /** Pages that require a signed-in user. Enforced in proxy.ts. */
-export const PROTECTED_PATHS: readonly string[] = ['/saved'];
+export const PROTECTED_PATHS: readonly string[] = ['/saved', '/alerts', '/notifications'];
 
 export function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));

@@ -17,8 +17,9 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except static assets and the API routes (the API does not
-    // use the session, and skipping it keeps traffic polling cheap).
-    '/((?!_next/static|_next/image|favicon.ico|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+    // Everything except static assets, the API routes (the API does not use
+    // the session, and skipping it keeps traffic polling cheap), and the
+    // public embed widget (cookie-free and session-independent by design).
+    '/((?!_next/static|_next/image|favicon.ico|api/|embed/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };

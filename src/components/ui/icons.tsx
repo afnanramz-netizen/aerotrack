@@ -262,3 +262,32 @@ export function MedalIcon({ filled = false, ...props }: IconProps & { filled?: b
     </Svg>
   );
 }
+
+/** Code brackets, used for the public embed-widget action. */
+export function EmbedIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M8 7 3 12l5 5M16 7l5 5-5 5" />
+    </Svg>
+  );
+}
+
+export function BellIcon({ filled = false, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <Svg {...props} fill={filled ? 'currentColor' : 'none'}>
+      <path d="M6 10a6 6 0 1 1 12 0v4.500l1.700 2.550a.800.800 0 0 1-.670 1.250H4.970a.800.800 0 0 1-.670-1.250L6 14.500V10Z" />
+      <path d="M9.500 19.500a2.500 2.500 0 0 0 5 0" />
+    </Svg>
+  );
+}
+
+/** Horizontal three-dot "more" trigger, used for the mobile nav overflow sheet. */
+export function MoreIcon(props: IconProps) {
+  return (
+    <Svg {...props} fill="currentColor" stroke="none">
+      <circle cx="5" cy="12" r="1.600" />
+      <circle cx="12" cy="12" r="1.600" />
+      <circle cx="19" cy="12" r="1.600" />
+    </Svg>
+  );
+}

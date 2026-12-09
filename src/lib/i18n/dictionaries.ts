@@ -11,6 +11,9 @@ export type TranslationKey =
   | 'nav.statistics'
   | 'nav.airports'
   | 'nav.saved'
+  | 'nav.alerts'
+  | 'nav.notifications'
+  | 'nav.more'
   | 'nav.settings'
   | 'topbar.searchPlaceholder'
   | 'topbar.signIn'
@@ -49,6 +52,9 @@ const en: Dictionary = {
   'nav.statistics': 'Statistics',
   'nav.airports': 'Airports',
   'nav.saved': 'Saved',
+  'nav.alerts': 'Watch Alerts',
+  'nav.notifications': 'Notifications',
+  'nav.more': 'More',
   'nav.settings': 'Settings',
   'topbar.searchPlaceholder': 'Search flights, aircraft, airports',
   'topbar.signIn': 'Sign in',
@@ -86,6 +92,9 @@ const zh: Dictionary = {
   'nav.statistics': '统计',
   'nav.airports': '机场',
   'nav.saved': '收藏',
+  'nav.alerts': '监控提醒',
+  'nav.notifications': '通知',
+  'nav.more': '更多',
   'nav.settings': '设置',
   'topbar.searchPlaceholder': '搜索航班、航空器、机场',
   'topbar.signIn': '登录',
@@ -123,6 +132,9 @@ const it: Dictionary = {
   'nav.statistics': 'Statistiche',
   'nav.airports': 'Aeroporti',
   'nav.saved': 'Salvati',
+  'nav.alerts': 'Avvisi',
+  'nav.notifications': 'Notifiche',
+  'nav.more': 'Altro',
   'nav.settings': 'Impostazioni',
   'topbar.searchPlaceholder': 'Cerca voli, aeromobili, aeroporti',
   'topbar.signIn': 'Accedi',
@@ -160,6 +172,9 @@ const fr: Dictionary = {
   'nav.statistics': 'Statistiques',
   'nav.airports': 'Aéroports',
   'nav.saved': 'Enregistrés',
+  'nav.alerts': 'Alertes de suivi',
+  'nav.notifications': 'Notifications',
+  'nav.more': 'Plus',
   'nav.settings': 'Paramètres',
   'topbar.searchPlaceholder': 'Rechercher des vols, aéronefs, aéroports',
   'topbar.signIn': 'Se connecter',
@@ -198,6 +213,9 @@ const pt: Dictionary = {
   'nav.statistics': 'Estatísticas',
   'nav.airports': 'Aeroportos',
   'nav.saved': 'Salvos',
+  'nav.alerts': 'Alertas de monitoramento',
+  'nav.notifications': 'Notificações',
+  'nav.more': 'Mais',
   'nav.settings': 'Configurações',
   'topbar.searchPlaceholder': 'Pesquisar voos, aeronaves, aeroportos',
   'topbar.signIn': 'Entrar',
@@ -235,6 +253,9 @@ const nl: Dictionary = {
   'nav.statistics': 'Statistieken',
   'nav.airports': 'Luchthavens',
   'nav.saved': 'Opgeslagen',
+  'nav.alerts': 'Volgmeldingen',
+  'nav.notifications': 'Meldingen',
+  'nav.more': 'Meer',
   'nav.settings': 'Instellingen',
   'topbar.searchPlaceholder': 'Zoek vluchten, vliegtuigen, luchthavens',
   'topbar.signIn': 'Inloggen',
@@ -272,6 +293,9 @@ const ru: Dictionary = {
   'nav.statistics': 'Статистика',
   'nav.airports': 'Аэропорты',
   'nav.saved': 'Избранное',
+  'nav.alerts': 'Оповещения',
+  'nav.notifications': 'Уведомления',
+  'nav.more': 'Ещё',
   'nav.settings': 'Настройки',
   'topbar.searchPlaceholder': 'Поиск рейсов, самолётов, аэропортов',
   'topbar.signIn': 'Войти',

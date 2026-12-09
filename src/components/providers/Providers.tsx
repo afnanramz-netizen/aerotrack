@@ -7,8 +7,10 @@ import type { SessionUser } from '@/lib/supabase/config';
 import { AuthProvider } from './AuthProvider';
 import { FavoritesProvider } from './FavoritesProvider';
 import { FlightDataProvider } from './FlightDataProvider';
+import { NotificationsProvider } from './NotificationsProvider';
 import { PreferencesSync } from './PreferencesSync';
 import { ToastProvider } from './ToastProvider';
+import { WatchAlertsProvider } from './WatchAlertsProvider';
 
 interface ProvidersProps {
   initialUser: SessionUser | null;
@@ -21,10 +23,14 @@ export function Providers({ initialUser, supabaseConfigured, children }: Provide
     <ToastProvider>
       <AuthProvider initialUser={initialUser} configured={supabaseConfigured}>
         <FavoritesProvider>
-          <FlightDataProvider>
-            <PreferencesSync />
-            {children}
-          </FlightDataProvider>
+          <WatchAlertsProvider>
+            <NotificationsProvider>
+              <FlightDataProvider>
+                <PreferencesSync />
+                {children}
+              </FlightDataProvider>
+            </NotificationsProvider>
+          </WatchAlertsProvider>
         </FavoritesProvider>
       </AuthProvider>
     </ToastProvider>
