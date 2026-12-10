@@ -291,3 +291,22 @@ export function MoreIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function EyeIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </Svg>
+  );
+}
+
+export function EyeOffIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M3 3l18 18" />
+      <path d="M10.580 5.170A9.900 9.900 0 0 1 12 5c6.400 0 10 7 10 7a17.900 17.900 0 0 1-3.220 4.340M6.610 6.610C3.760 8.440 2 12 2 12s3.600 7 10 7a9.900 9.900 0 0 0 4.390-1" />
+      <path d="M9.880 9.880a3 3 0 0 0 4.240 4.240" />
+    </Svg>
+  );
+}
