@@ -30,7 +30,7 @@ const GATE_THEME_VARS = {
 
 export function GatePanel() {
   const { t } = useLocale();
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [mode, setMode] = useState<'login' | 'signup'>('signup');
 
   return (
     <div
