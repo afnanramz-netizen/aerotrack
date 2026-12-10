@@ -28,3 +28,5 @@ npm-debug.log*
 
 # downloaded source data for the airport index
 /scripts/.cache/
+.vercel
+.env*

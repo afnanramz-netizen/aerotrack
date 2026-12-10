@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { NotificationPreferences, NotificationRow } from '@/lib/notifications/types';
+import { useLocationTracking } from '@/lib/notifications/useLocationTracking';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import { DataError } from '@/lib/supabase/data';
 import {
@@ -28,7 +29,9 @@ interface NotificationsContextValue {
   markRead: (id: string) => Promise<void>;
   markAllRead: () => Promise<void>;
   remove: (id: string) => Promise<void>;
-  savePreferences: (prefs: Pick<NotificationPreferences, 'emailEnabled' | 'pushEnabled' | 'inAppEnabled'>) => Promise<boolean>;
+  savePreferences: (
+    prefs: Pick<NotificationPreferences, 'emailEnabled' | 'pushEnabled' | 'inAppEnabled' | 'proximityAlertsEnabled'>,
+  ) => Promise<boolean>;
   reload: () => void;
 }
 
@@ -150,7 +153,9 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
   );
 
   const savePreferences = useCallback(
-    async (prefs: Pick<NotificationPreferences, 'emailEnabled' | 'pushEnabled' | 'inAppEnabled'>) => {
+    async (
+      prefs: Pick<NotificationPreferences, 'emailEnabled' | 'pushEnabled' | 'inAppEnabled' | 'proximityAlertsEnabled'>,
+    ) => {
       const supabase = getBrowserSupabase();
       if (supabase === null || userId === null) return false;
       const before = current?.preferences ?? null;
@@ -175,6 +180,11 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
   );
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
+
+  // Kept fresh in the background (of this tab) whenever the user has opted
+  // in, so the scheduled job has a recent "last known location" to check
+  // proximity alerts against even when the app is next closed.
+  useLocationTracking(current?.preferences?.proximityAlertsEnabled ?? false);
 
   const value = useMemo<NotificationsContextValue>(
     () => ({

@@ -34,7 +34,7 @@ import { LineChart } from '../dashboard/charts';
 import { Button, IconButton } from '../ui/Button';
 import { Tabs } from '../ui/controls';
 import { Chip, EmptyState, ErrorState, LoadingBlock } from '../ui/feedback';
-import { ChevronIcon, CloseIcon, EmbedIcon, ShareIcon } from '../ui/icons';
+import { AircraftIcon, ChevronIcon, CloseIcon, EmbedIcon, ShareIcon } from '../ui/icons';
 import { EmbedModal } from './EmbedModal';
 import { FavoriteButton } from './FavoriteButton';
 import { FlightCardModal } from './FlightCardModal';
@@ -131,6 +131,7 @@ export function FlightPanel(props: FlightPanelProps) {
         ) : null}
 
         {aircraft !== null ? <AircraftIdentityCard icao24={aircraft.icao24} simulated={aircraft.simulated} /> : null}
+        {aircraft !== null ? <CurrentRouteSummary icao24={aircraft.icao24} simulated={aircraft.simulated} /> : null}
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
@@ -199,35 +200,66 @@ export function FlightPanel(props: FlightPanelProps) {
 /**
  * Which aircraft this actually is: registration, manufacturer, type and
  * operator, from a public aircraft registry (a different data source than
- * OpenSky's live positions). Shown whenever a record exists; silent
- * otherwise, since this is supplementary and the registry does not cover
- * every airframe.
+ * OpenSky's live positions), plus its photo when the registry has one. The
+ * registry does not cover every airframe, so a generic silhouette fills in
+ * for the photo and the text falls back to "Aircraft type unknown" rather
+ * than hiding the card entirely — every selected aircraft gets this card.
  */
 function AircraftIdentityCard({ icao24, simulated }: { icao24: string; simulated: boolean }) {
   const identity = useApiResource<AircraftIdentity | null>(!simulated && isIcao24(icao24) ? `/api/aircraft/${icao24}` : null);
-  if (identity.loading || identity.data === null) return null;
+  if (simulated || !isIcao24(icao24) || identity.loading) return null;
 
   const data = identity.data;
-  const title = [data.manufacturer, data.model].filter((part) => part !== null).join(' ');
-  const subtitle = [data.registration, data.operator].filter((part) => part !== null).join(' · ');
+  const title = [data?.manufacturer, data?.model].filter((part) => part !== null && part !== undefined).join(' ');
+  const subtitle = [data?.registration, data?.operator].filter((part) => part !== null && part !== undefined).join(' · ');
 
   return (
     <div className="mt-2.5 flex items-center gap-2.5 rounded-lg bg-night-900 px-2.5 py-2">
-      {data.photoUrl !== null ? (
+      {data?.photoUrl != null ? (
         // eslint-disable-next-line @next/next/no-img-element -- third-party photo, not a local asset
         <img
           src={data.photoUrl}
           alt=""
-          className="h-10 w-14 shrink-0 rounded-md bg-night-800 object-cover"
+          className="h-12 w-16 shrink-0 rounded-md bg-night-800 object-cover"
           onError={(event) => {
             event.currentTarget.style.display = 'none';
           }}
         />
-      ) : null}
+      ) : (
+        <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-md bg-night-800">
+          <AircraftIcon size={22} className="text-ink-3" />
+        </div>
+      )}
       <div className="min-w-0">
         <p className="truncate text-sm font-bold text-ink">{title || 'Aircraft type unknown'}</p>
         {subtitle !== '' ? <p className="truncate text-2xs text-ink-3">{subtitle}</p> : null}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Departure and arrival of this aircraft's most recent completed flight
+ * (OpenSky's estimate), shown without the extra click the full History tab
+ * requires. Silent when there is nothing to show (simulated aircraft, no
+ * completed flights yet today, or neither airport could be estimated).
+ */
+function CurrentRouteSummary({ icao24, simulated }: { icao24: string; simulated: boolean }) {
+  const history = useApiResource<FlightsWindowPayload>(
+    !simulated && isIcao24(icao24) ? `/api/flights/${icao24}/history` : null,
+  );
+  const flight = history.data?.flights[0] ?? null;
+  if (history.loading || flight === null) return null;
+  if (flight.estDepartureAirport === null && flight.estArrivalAirport === null) return null;
+
+  return (
+    <div className="mt-2 flex items-center gap-2 rounded-lg bg-night-900 px-2.5 py-2 text-sm">
+      <AirportCode icao={flight.estDepartureAirport} />
+      <span aria-hidden="true" className="text-ink-3">
+        →
+      </span>
+      <AirportCode icao={flight.estArrivalAirport} />
+      <span className="ml-auto truncate text-2xs text-ink-3">Most recent flight</span>
     </div>
   );
 }

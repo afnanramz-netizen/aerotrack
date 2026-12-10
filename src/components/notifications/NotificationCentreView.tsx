@@ -25,6 +25,7 @@ const CATEGORY_LABELS: Readonly<Record<string, string>> = {
   aircraft_inactive: 'Aircraft went inactive',
   aircraft_in_area: 'Aircraft entered tracking area',
   airport_activity: 'Airport activity detected',
+  proximity_activity: 'Aircraft nearby',
 };
 
 function categoryLabel(notificationType: string): string {

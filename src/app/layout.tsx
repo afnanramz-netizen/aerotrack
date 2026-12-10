@@ -41,6 +41,14 @@ export const metadata: Metadata = {
   description:
     'Track aircraft live on an interactive world map. Altitude, speed, heading and position from the OpenSky Network.',
   applicationName: 'ARCTIC GLASS',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'ARCTIC GLASS',
+  },
+  icons: {
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export const viewport: Viewport = {

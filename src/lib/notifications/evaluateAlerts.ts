@@ -1,6 +1,6 @@
 import { haversineMeters } from '../geo';
 import type { Aircraft } from '../types';
-import type { AircraftAlertConditions, AirportAlertConditions, WatchAlert } from './types';
+import type { AircraftAlertConditions, AirportAlertConditions, UserLocation, WatchAlert } from './types';
 
 /**
  * Pure evaluation logic for the watch-alert monitoring job. No I/O here —
@@ -14,6 +14,9 @@ export const DEFAULT_COOLDOWN_MS = 30 * 60 * 1000;
 /** Radius used for airport "activity nearby" detection. */
 const AIRPORT_ACTIVITY_RADIUS_M = 20_000;
 
+/** Radius used for "notify me when a flight is near me" proximity alerts. */
+export const PROXIMITY_ALERT_RADIUS_M = 10_000;
+
 export interface AlertDecision {
   notificationType: string;
   title: string;
@@ -21,9 +24,9 @@ export interface AlertDecision {
   relatedIdentifier: string;
 }
 
-function inCooldown(alert: WatchAlert, nowMs: number): boolean {
-  if (alert.lastTriggeredAt === null) return false;
-  const last = Date.parse(alert.lastTriggeredAt);
+function inCooldown(lastTriggeredAt: string | null, nowMs: number): boolean {
+  if (lastTriggeredAt === null) return false;
+  const last = Date.parse(lastTriggeredAt);
   if (!Number.isFinite(last)) return false;
   return nowMs - last < DEFAULT_COOLDOWN_MS;
 }
@@ -46,7 +49,7 @@ export function evaluateAircraftAlert(
   aircraftByIcao24: Map<string, Aircraft>,
   nowMs: number,
 ): AlertDecision | null {
-  if (inCooldown(alert, nowMs)) return null;
+  if (inCooldown(alert.lastTriggeredAt, nowMs)) return null;
 
   const conditions = alert.alertConditions as AircraftAlertConditions;
   const present = aircraftByIcao24.has(alert.targetIdentifier);
@@ -97,7 +100,7 @@ export function evaluateAirportAlert(
   airportCoords: (code: string) => { lat: number; lon: number } | null,
   nowMs: number,
 ): AlertDecision | null {
-  if (inCooldown(alert, nowMs)) return null;
+  if (inCooldown(alert.lastTriggeredAt, nowMs)) return null;
 
   const conditions = alert.alertConditions as AirportAlertConditions;
   if (!conditions.activityNearby) return null;
@@ -119,5 +122,33 @@ export function evaluateAirportAlert(
     title: 'Airport activity detected',
     message: `New aircraft activity was detected near your watched airport ${targetLabel(alert)}.`,
     relatedIdentifier: alert.targetIdentifier,
+  };
+}
+
+/**
+ * Evaluates "notify me when a flight is near me" against the user's last
+ * known device location. There is no true background location access from a
+ * website, so `location` may be stale if the user hasn't had AeroTrack open
+ * recently — that is an accepted, documented limitation, not a bug.
+ */
+export function evaluateProximityAlert(location: UserLocation, aircraftList: Aircraft[], nowMs: number): AlertDecision | null {
+  if (inCooldown(location.lastTriggeredAt, nowMs)) return null;
+
+  const nearby = aircraftList.find(
+    (aircraft) =>
+      !aircraft.simulated &&
+      aircraft.latitude !== null &&
+      aircraft.longitude !== null &&
+      haversineMeters(location.latitude, location.longitude, aircraft.latitude, aircraft.longitude) <=
+        PROXIMITY_ALERT_RADIUS_M,
+  );
+  if (nearby === undefined) return null;
+
+  const label = nearby.callsign?.trim() || nearby.icao24.toUpperCase();
+  return {
+    notificationType: 'proximity_activity',
+    title: 'Aircraft nearby',
+    message: `${label} is within ${Math.round(PROXIMITY_ALERT_RADIUS_M / 1000)} km of your last known location.`,
+    relatedIdentifier: nearby.icao24,
   };
 }

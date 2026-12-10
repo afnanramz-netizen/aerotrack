@@ -9,6 +9,7 @@ import { FavoritesProvider } from './FavoritesProvider';
 import { FlightDataProvider } from './FlightDataProvider';
 import { NotificationsProvider } from './NotificationsProvider';
 import { PreferencesSync } from './PreferencesSync';
+import { ServiceWorkerRegistration } from './ServiceWorkerRegistration';
 import { ToastProvider } from './ToastProvider';
 import { WatchAlertsProvider } from './WatchAlertsProvider';
 
@@ -27,6 +28,7 @@ export function Providers({ initialUser, supabaseConfigured, children }: Provide
             <NotificationsProvider>
               <FlightDataProvider>
                 <PreferencesSync />
+                <ServiceWorkerRegistration />
                 {children}
               </FlightDataProvider>
             </NotificationsProvider>

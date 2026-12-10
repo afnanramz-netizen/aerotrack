@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { DEFAULT_COOLDOWN_MS, evaluateAircraftAlert, evaluateAirportAlert } from '../src/lib/notifications/evaluateAlerts';
+import {
+  DEFAULT_COOLDOWN_MS,
+  evaluateAircraftAlert,
+  evaluateAirportAlert,
+  evaluateProximityAlert,
+} from '../src/lib/notifications/evaluateAlerts';
 import type { Aircraft } from '../src/lib/types';
-import type { WatchAlert } from '../src/lib/notifications/types';
+import type { UserLocation, WatchAlert } from '../src/lib/notifications/types';
 
 const NOW = Date.parse('2026-06-01T12:00:00.000Z');
 
@@ -133,5 +138,51 @@ describe('evaluateAirportAlert', () => {
       NOW,
     );
     assert.equal(decision, null);
+  });
+});
+
+function userLocation(overrides: Partial<UserLocation> = {}): UserLocation {
+  return {
+    userId: 'user-1',
+    latitude: 51.47,
+    longitude: -0.4543,
+    accuracyMeters: 50,
+    lastTriggeredAt: null,
+    updatedAt: '2026-01-01T00:00:00.000Z',
+    ...overrides,
+  };
+}
+
+describe('evaluateProximityAlert', () => {
+  it('fires when an aircraft is within 10km of the last known location', () => {
+    const nearby = aircraft({ latitude: 51.47, longitude: -0.46 });
+    const decision = evaluateProximityAlert(userLocation(), [nearby], NOW);
+    assert.equal(decision?.notificationType, 'proximity_activity');
+  });
+
+  it('does not fire when every aircraft is more than 10km away', () => {
+    const farAway = aircraft({ latitude: 10, longitude: 10 });
+    const decision = evaluateProximityAlert(userLocation(), [farAway], NOW);
+    assert.equal(decision, null);
+  });
+
+  it('ignores simulated aircraft', () => {
+    const nearby = aircraft({ latitude: 51.47, longitude: -0.46, simulated: true });
+    const decision = evaluateProximityAlert(userLocation(), [nearby], NOW);
+    assert.equal(decision, null);
+  });
+
+  it('does not fire within the cooldown window', () => {
+    const nearby = aircraft({ latitude: 51.47, longitude: -0.46 });
+    const recentlyTriggered = new Date(NOW - DEFAULT_COOLDOWN_MS / 2).toISOString();
+    const decision = evaluateProximityAlert(userLocation({ lastTriggeredAt: recentlyTriggered }), [nearby], NOW);
+    assert.equal(decision, null);
+  });
+
+  it('fires again once the cooldown window has passed', () => {
+    const nearby = aircraft({ latitude: 51.47, longitude: -0.46 });
+    const longAgo = new Date(NOW - DEFAULT_COOLDOWN_MS - 1000).toISOString();
+    const decision = evaluateProximityAlert(userLocation({ lastTriggeredAt: longAgo }), [nearby], NOW);
+    assert.equal(decision?.notificationType, 'proximity_activity');
   });
 });

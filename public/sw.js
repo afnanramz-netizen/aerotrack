@@ -1,5 +1,12 @@
-// Minimal service worker for AeroTrack browser push notifications.
-// Registered by src/lib/notifications/usePushSubscription.ts.
+// Minimal service worker for AeroTrack: browser push notifications, plus the
+// install criteria for "Add to Home Screen" (manifest.ts + a controlling
+// service worker). Registered unconditionally by
+// src/components/providers/ServiceWorkerRegistration.tsx.
+
+self.addEventListener('fetch', (event) => {
+  // No offline cache yet: pass every request straight through to the network.
+  event.respondWith(fetch(event.request));
+});
 
 self.addEventListener('push', (event) => {
   let data = {};

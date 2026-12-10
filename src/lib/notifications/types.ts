@@ -48,6 +48,8 @@ export interface NotificationPreferences {
   emailEnabled: boolean;
   pushEnabled: boolean;
   inAppEnabled: boolean;
+  /** Notify when any aircraft comes within PROXIMITY_ALERT_RADIUS_M of the user's last known location. */
+  proximityAlertsEnabled: boolean;
   updatedAt: string;
 }
 
@@ -58,4 +60,19 @@ export interface PushSubscriptionRow {
   p256dh: string;
   auth: string;
   createdAt: string;
+}
+
+/**
+ * The signed-in user's last known device location, kept fresh by the
+ * browser (via the Geolocation API) whenever AeroTrack is open. There is no
+ * true background location access from a website, so the monitoring job
+ * checks against this last-known point even when the app itself is closed.
+ */
+export interface UserLocation {
+  userId: string;
+  latitude: number;
+  longitude: number;
+  accuracyMeters: number | null;
+  lastTriggeredAt: string | null;
+  updatedAt: string;
 }

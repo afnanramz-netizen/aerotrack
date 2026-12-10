@@ -17,7 +17,7 @@ export const OPENSKY_TOKEN_URL =
 /** Refresh this long before the token actually expires. */
 const EXPIRY_MARGIN_MS = 60_000;
 const DEFAULT_LIFETIME_SECONDS = 30 * 60;
-const TOKEN_TIMEOUT_MS = 10_000;
+const TOKEN_TIMEOUT_MS = 20_000;
 
 export interface TokenManagerOptions {
   clientId: string | null | undefined;

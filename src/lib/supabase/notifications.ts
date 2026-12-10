@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import type { NotificationPreferences, NotificationRow, PushSubscriptionRow } from '../notifications/types';
+import type { NotificationPreferences, NotificationRow, PushSubscriptionRow, UserLocation } from '../notifications/types';
 import { DataError } from './data';
 
 /**
@@ -14,8 +14,9 @@ import { DataError } from './data';
  */
 
 const NOTIFICATION_COLUMNS = 'id, user_id, notification_type, title, message, related_identifier, read_at, created_at';
-const PREFERENCES_COLUMNS = 'user_id, email_enabled, push_enabled, in_app_enabled, updated_at';
+const PREFERENCES_COLUMNS = 'user_id, email_enabled, push_enabled, in_app_enabled, proximity_alerts_enabled, updated_at';
 const PUSH_SUBSCRIPTION_COLUMNS = 'id, user_id, endpoint, p256dh, auth, created_at';
+const USER_LOCATION_COLUMNS = 'user_id, latitude, longitude, accuracy_meters, last_triggered_at, updated_at';
 
 function toNotification(row: unknown): NotificationRow | null {
   if (typeof row !== 'object' || row === null) return null;
@@ -41,6 +42,23 @@ function toPreferences(row: unknown, userId: string): NotificationPreferences | 
     emailEnabled: raw.email_enabled !== false,
     pushEnabled: raw.push_enabled === true,
     inAppEnabled: raw.in_app_enabled !== false,
+    proximityAlertsEnabled: raw.proximity_alerts_enabled === true,
+    updatedAt: typeof raw.updated_at === 'string' ? raw.updated_at : '',
+  };
+}
+
+function toUserLocation(row: unknown): UserLocation | null {
+  if (typeof row !== 'object' || row === null) return null;
+  const raw = row as Record<string, unknown>;
+  if (typeof raw.user_id !== 'string' || typeof raw.latitude !== 'number' || typeof raw.longitude !== 'number') {
+    return null;
+  }
+  return {
+    userId: raw.user_id,
+    latitude: raw.latitude,
+    longitude: raw.longitude,
+    accuracyMeters: typeof raw.accuracy_meters === 'number' ? raw.accuracy_meters : null,
+    lastTriggeredAt: typeof raw.last_triggered_at === 'string' ? raw.last_triggered_at : null,
     updatedAt: typeof raw.updated_at === 'string' ? raw.updated_at : '',
   };
 }
@@ -99,13 +117,22 @@ export async function getNotificationPreferences(client: SupabaseClient, userId:
     .maybeSingle();
   if (error) throw new DataError('Could not load your notification preferences.', { cause: error });
   const preferences = data === null || data === undefined ? null : toPreferences(data, userId);
-  return preferences ?? { userId, emailEnabled: true, pushEnabled: false, inAppEnabled: true, updatedAt: '' };
+  return (
+    preferences ?? {
+      userId,
+      emailEnabled: true,
+      pushEnabled: false,
+      inAppEnabled: true,
+      proximityAlertsEnabled: false,
+      updatedAt: '',
+    }
+  );
 }
 
 export async function saveNotificationPreferences(
   client: SupabaseClient,
   userId: string,
-  prefs: Pick<NotificationPreferences, 'emailEnabled' | 'pushEnabled' | 'inAppEnabled'>,
+  prefs: Pick<NotificationPreferences, 'emailEnabled' | 'pushEnabled' | 'inAppEnabled' | 'proximityAlertsEnabled'>,
 ): Promise<void> {
   const { error } = await client.from('notification_preferences').upsert(
     {
@@ -113,11 +140,37 @@ export async function saveNotificationPreferences(
       email_enabled: prefs.emailEnabled,
       push_enabled: prefs.pushEnabled,
       in_app_enabled: prefs.inAppEnabled,
+      proximity_alerts_enabled: prefs.proximityAlertsEnabled,
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'user_id' },
   );
   if (error) throw new DataError('Could not save your notification preferences.', { cause: error });
+}
+
+/** Null when the user has never shared a location (or location sharing is off). */
+export async function getUserLocation(client: SupabaseClient): Promise<UserLocation | null> {
+  const { data, error } = await client.from('user_locations').select(USER_LOCATION_COLUMNS).maybeSingle();
+  if (error) throw new DataError('Could not load your last known location.', { cause: error });
+  return data === null || data === undefined ? null : toUserLocation(data);
+}
+
+export async function upsertUserLocation(
+  client: SupabaseClient,
+  userId: string,
+  input: { latitude: number; longitude: number; accuracyMeters: number | null },
+): Promise<void> {
+  const { error } = await client.from('user_locations').upsert(
+    {
+      user_id: userId,
+      latitude: input.latitude,
+      longitude: input.longitude,
+      accuracy_meters: input.accuracyMeters,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id' },
+  );
+  if (error) throw new DataError('Could not update your location.', { cause: error });
 }
 
 export async function listPushSubscriptions(client: SupabaseClient): Promise<PushSubscriptionRow[]> {

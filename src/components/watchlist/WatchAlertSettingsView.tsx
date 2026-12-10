@@ -7,6 +7,7 @@ import { usePushSubscription } from '@/lib/notifications/usePushSubscription';
 
 import { useAuth } from '../providers/AuthProvider';
 import { useNotifications } from '../providers/NotificationsProvider';
+import { useToast } from '../providers/ToastProvider';
 import { useWatchAlerts } from '../providers/WatchAlertsProvider';
 import { ButtonLink } from '../ui/Button';
 import { Switch } from '../ui/controls';
@@ -26,6 +27,7 @@ export function WatchAlertSettingsView() {
   const { user, configured } = useAuth();
   const { items, updateConditions, loading } = useWatchAlerts();
   const { preferences, savePreferences } = useNotifications();
+  const { notify } = useToast();
   const push = usePushSubscription();
   const [saving, setSaving] = useState(false);
 
@@ -60,15 +62,36 @@ export function WatchAlertSettingsView() {
     );
   }
 
-  const save = async (next: Partial<{ emailEnabled: boolean; pushEnabled: boolean; inAppEnabled: boolean }>) => {
+  const save = async (
+    next: Partial<{ emailEnabled: boolean; pushEnabled: boolean; inAppEnabled: boolean; proximityAlertsEnabled: boolean }>,
+  ) => {
     setSaving(true);
     await savePreferences({
       emailEnabled: preferences?.emailEnabled ?? true,
       pushEnabled: preferences?.pushEnabled ?? false,
       inAppEnabled: preferences?.inAppEnabled ?? true,
+      proximityAlertsEnabled: preferences?.proximityAlertsEnabled ?? false,
       ...next,
     });
     setSaving(false);
+  };
+
+  const enableProximityAlerts = (value: boolean) => {
+    if (!value) {
+      void save({ proximityAlertsEnabled: false });
+      return;
+    }
+    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
+      notify('info', 'Location is not available in this browser.');
+      return;
+    }
+    // Prompt for permission right away, so a denial is obvious immediately
+    // rather than silently failing the first time the background tracker runs.
+    navigator.geolocation.getCurrentPosition(
+      () => void save({ proximityAlertsEnabled: true }),
+      () => notify('error', 'Location permission was not granted, so nearby-aircraft alerts stayed off.'),
+      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 20_000 },
+    );
   };
 
   return (
@@ -111,6 +134,19 @@ export function WatchAlertSettingsView() {
               if (value) void push.subscribe();
               else void push.unsubscribe();
             }}
+          />
+        </Section>
+
+        <Section
+          title="Nearby aircraft"
+          description="Notify me whenever any aircraft comes within 10 km of my last known location, even when AeroTrack isn't open."
+        >
+          <Switch
+            label="Nearby aircraft alerts"
+            description="Uses your device's location (with permission) to keep a last-known position on file, which the scheduled monitoring job checks even when the app is closed. There's no true background GPS tracking from a website, so this reflects wherever you last had AeroTrack open, not a live position."
+            checked={preferences?.proximityAlertsEnabled ?? false}
+            disabled={saving}
+            onChange={enableProximityAlerts}
           />
         </Section>
 
