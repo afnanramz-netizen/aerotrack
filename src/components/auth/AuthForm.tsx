@@ -308,6 +308,10 @@ export function AuthForm({ mode, onAuthenticated, onSwitchMode }: AuthFormProps)
               {t('auth.termsAgreementPrefix')}{' '}
               <Link href="/terms" target="_blank" className="font-bold text-accent hover:underline">
                 {t('auth.termsLink')}
+              </Link>{' '}
+              {t('auth.and')}{' '}
+              <Link href="/privacy" target="_blank" className="font-bold text-accent hover:underline">
+                {t('auth.privacyLink')}
               </Link>
             </span>
           </label>

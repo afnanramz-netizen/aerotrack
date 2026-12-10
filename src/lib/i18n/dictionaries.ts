@@ -45,6 +45,8 @@ export type TranslationKey =
   | 'auth.forgotPasswordLink'
   | 'auth.termsAgreementPrefix'
   | 'auth.termsLink'
+  | 'auth.and'
+  | 'auth.privacyLink'
   | 'auth.passwordStrengthWeak'
   | 'auth.passwordStrengthFair'
   | 'auth.passwordStrengthStrong'
@@ -109,6 +111,8 @@ const en: Dictionary = {
   'auth.forgotPasswordLink': 'Forgot password?',
   'auth.termsAgreementPrefix': 'I agree to the',
   'auth.termsLink': 'Terms of Service',
+  'auth.and': 'and',
+  'auth.privacyLink': 'Privacy Policy',
   'auth.passwordStrengthWeak': 'Weak',
   'auth.passwordStrengthFair': 'Fair',
   'auth.passwordStrengthStrong': 'Strong',
@@ -173,6 +177,8 @@ const zh: Dictionary = {
   'auth.forgotPasswordLink': '忘记密码？',
   'auth.termsAgreementPrefix': '我同意',
   'auth.termsLink': '服务条款',
+  'auth.and': '和',
+  'auth.privacyLink': '隐私政策',
   'auth.passwordStrengthWeak': '弱',
   'auth.passwordStrengthFair': '一般',
   'auth.passwordStrengthStrong': '强',
@@ -236,6 +242,8 @@ const it: Dictionary = {
   'auth.forgotPasswordLink': 'Password dimenticata?',
   'auth.termsAgreementPrefix': 'Accetto i',
   'auth.termsLink': 'Termini di servizio',
+  'auth.and': 'e',
+  'auth.privacyLink': 'Informativa sulla privacy',
   'auth.passwordStrengthWeak': 'Debole',
   'auth.passwordStrengthFair': 'Discreta',
   'auth.passwordStrengthStrong': 'Forte',
@@ -301,6 +309,8 @@ const fr: Dictionary = {
   'auth.forgotPasswordLink': 'Mot de passe oublié ?',
   'auth.termsAgreementPrefix': "J'accepte les",
   'auth.termsLink': "Conditions d'utilisation",
+  'auth.and': 'et',
+  'auth.privacyLink': 'Politique de confidentialité',
   'auth.passwordStrengthWeak': 'Faible',
   'auth.passwordStrengthFair': 'Moyen',
   'auth.passwordStrengthStrong': 'Fort',
@@ -365,6 +375,8 @@ const pt: Dictionary = {
   'auth.forgotPasswordLink': 'Esqueceu a senha?',
   'auth.termsAgreementPrefix': 'Eu concordo com os',
   'auth.termsLink': 'Termos de Serviço',
+  'auth.and': 'e',
+  'auth.privacyLink': 'Política de Privacidade',
   'auth.passwordStrengthWeak': 'Fraca',
   'auth.passwordStrengthFair': 'Razoável',
   'auth.passwordStrengthStrong': 'Forte',
@@ -429,6 +441,8 @@ const nl: Dictionary = {
   'auth.forgotPasswordLink': 'Wachtwoord vergeten?',
   'auth.termsAgreementPrefix': 'Ik ga akkoord met de',
   'auth.termsLink': 'Servicevoorwaarden',
+  'auth.and': 'en',
+  'auth.privacyLink': 'Privacybeleid',
   'auth.passwordStrengthWeak': 'Zwak',
   'auth.passwordStrengthFair': 'Redelijk',
   'auth.passwordStrengthStrong': 'Sterk',
@@ -493,6 +507,8 @@ const ru: Dictionary = {
   'auth.forgotPasswordLink': 'Забыли пароль?',
   'auth.termsAgreementPrefix': 'Я согласен с',
   'auth.termsLink': 'Условиями использования',
+  'auth.and': 'и',
+  'auth.privacyLink': 'Политикой конфиденциальности',
   'auth.passwordStrengthWeak': 'Слабый',
   'auth.passwordStrengthFair': 'Средний',
   'auth.passwordStrengthStrong': 'Надёжный',
