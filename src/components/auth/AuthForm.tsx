@@ -11,9 +11,10 @@ import { getBrowserSupabase } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { safeRedirectPath } from '@/lib/validation';
 
-import { Button } from '../ui/Button';
+import { Button, IconButton } from '../ui/Button';
 import { TextField } from '../ui/controls';
-import { CheckIcon, WarningIcon } from '../ui/icons';
+import { CheckIcon, EyeIcon, EyeOffIcon, WarningIcon } from '../ui/icons';
+import { PasswordStrengthMeter } from './PasswordStrengthMeter';
 
 type Mode = 'login' | 'signup';
 
@@ -43,7 +44,23 @@ function describeAuthError(message: string, mode: Mode): string {
   return mode === 'login' ? 'Could not sign in. Try again.' : 'Could not create the account. Try again.';
 }
 
-export function AuthForm({ mode }: { mode: Mode }) {
+interface AuthFormProps {
+  mode: Mode;
+  /**
+   * When provided, a successful login/signup calls this instead of
+   * navigating to `next` — used by the inline auth gate, which already
+   * shows the live page behind it and must not trigger a real navigation
+   * or `router.refresh()`. `AuthProvider`'s own `onAuthStateChange`
+   * subscription updates `user` reactively, which is what actually drives
+   * the gate's exit. The admin short-circuit below is a deliberate domain
+   * switch to /admin and is unaffected by this prop.
+   */
+  onAuthenticated?: () => void;
+  /** When provided, the mode-switch link becomes a local toggle instead of a route navigation. */
+  onSwitchMode?: () => void;
+}
+
+export function AuthForm({ mode, onAuthenticated, onSwitchMode }: AuthFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeRedirectPath(searchParams.get('next'));
@@ -52,8 +69,17 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const copyKeys = COPY_KEYS[mode];
   const configured = isSupabaseConfigured();
 
+  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  // Supabase's browser client already persists sessions by default (that's
+  // what "checked" matches); unchecking this is cosmetic for now — making it
+  // real would mean rewriting @supabase/ssr's own session cookie, which
+  // depends on an internal naming convention, not a public per-login toggle.
+  const [rememberMe, setRememberMe] = useState(true);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmationSentTo, setConfirmationSentTo] = useState<string | null>(null);
@@ -92,9 +118,19 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
     const supabase = getBrowserSupabase();
     if (supabase === null) return;
-    if (mode === 'signup' && password.length < MIN_PASSWORD_LENGTH) {
-      setError(`Use a password of at least ${MIN_PASSWORD_LENGTH} characters.`);
-      return;
+    if (mode === 'signup') {
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        setError(`Use a password of at least ${MIN_PASSWORD_LENGTH} characters.`);
+        return;
+      }
+      if (password !== confirmPassword) {
+        setError('Those passwords do not match.');
+        return;
+      }
+      if (!termsAccepted) {
+        setError('Agree to the Terms of Service to continue.');
+        return;
+      }
     }
 
     setBusy(true);
@@ -110,6 +146,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           email: address,
           password,
           options: {
+            data: { full_name: fullName.trim() },
             emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
           },
         });
@@ -123,8 +160,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
           return;
         }
       }
-      router.replace(next);
-      router.refresh();
+      if (onAuthenticated) {
+        onAuthenticated();
+      } else {
+        router.replace(next);
+        router.refresh();
+      }
     } catch {
       setError('Could not reach the sign-in service. Check your connection.');
     } finally {
@@ -178,6 +219,18 @@ export function AuthForm({ mode }: { mode: Mode }) {
       ) : null}
 
       <form onSubmit={(event) => void onSubmit(event)} className="mt-6 space-y-4">
+        {mode === 'signup' ? (
+          <TextField
+            label={t('auth.fullNameLabel')}
+            type="text"
+            name="name"
+            autoComplete="name"
+            required
+            disabled={!configured || busy}
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+          />
+        ) : null}
         <TextField
           label={t('auth.emailLabel')}
           type="email"
@@ -189,18 +242,76 @@ export function AuthForm({ mode }: { mode: Mode }) {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
         />
-        <TextField
-          label={t('auth.passwordLabel')}
-          type="password"
-          name="password"
-          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-          required
-          minLength={mode === 'signup' ? MIN_PASSWORD_LENGTH : undefined}
-          hint={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters.` : undefined}
-          disabled={!configured || busy}
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
+        <div>
+          <TextField
+            label={t('auth.passwordLabel')}
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            required
+            minLength={mode === 'signup' ? MIN_PASSWORD_LENGTH : undefined}
+            hint={mode === 'signup' ? `At least ${MIN_PASSWORD_LENGTH} characters.` : undefined}
+            disabled={!configured || busy}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            trailing={
+              <IconButton
+                label={showPassword ? 'Hide password' : 'Show password'}
+                onClick={() => setShowPassword((value) => !value)}
+              >
+                {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+              </IconButton>
+            }
+          />
+          {mode === 'signup' ? <PasswordStrengthMeter password={password} /> : null}
+        </div>
+        {mode === 'signup' ? (
+          <TextField
+            label={t('auth.confirmPasswordLabel')}
+            type={showPassword ? 'text' : 'password'}
+            name="confirm-password"
+            autoComplete="new-password"
+            required
+            disabled={!configured || busy}
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+          />
+        ) : null}
+
+        {mode === 'login' ? (
+          <div className="flex items-center justify-between gap-3">
+            <label className="flex items-center gap-2 text-xs text-ink-2">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(event) => setRememberMe(event.target.checked)}
+                disabled={!configured || busy}
+                className="h-4 w-4 rounded border-line-strong accent-accent"
+              />
+              {t('auth.rememberMe')}
+            </label>
+            <Link href="/forgot-password" className="text-xs font-bold text-accent hover:underline">
+              {t('auth.forgotPasswordLink')}
+            </Link>
+          </div>
+        ) : (
+          <label className="flex items-start gap-2 text-xs text-ink-2">
+            <input
+              type="checkbox"
+              checked={termsAccepted}
+              onChange={(event) => setTermsAccepted(event.target.checked)}
+              disabled={!configured || busy}
+              required
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-line-strong accent-accent"
+            />
+            <span>
+              {t('auth.termsAgreementPrefix')}{' '}
+              <Link href="/terms" target="_blank" className="font-bold text-accent hover:underline">
+                {t('auth.termsLink')}
+              </Link>
+            </span>
+          </label>
+        )}
 
         {error !== null ? (
           <p role="alert" className="rounded-md border border-alert/40 bg-alert/5 px-3 py-2 text-sm text-ink">
@@ -208,16 +319,27 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </p>
         ) : null}
 
-        <Button type="submit" variant="primary" className="h-11 w-full" disabled={!configured || busy}>
+        <Button
+          type="submit"
+          variant="primary"
+          className="h-11 w-full"
+          disabled={!configured || busy || (mode === 'signup' && !termsAccepted)}
+        >
           {busy ? t(copyKeys.busy) : t(copyKeys.submit)}
         </Button>
       </form>
 
       <p className="mt-6 text-sm text-ink-2">
         {mode === 'login' ? t('auth.newToApp') : t('auth.alreadyHaveAccount')}{' '}
-        <Link href={otherHref} className="font-bold text-accent hover:underline">
-          {mode === 'login' ? t('auth.createAccountLink') : t('auth.signInLink')}
-        </Link>
+        {onSwitchMode ? (
+          <button type="button" onClick={onSwitchMode} className="font-bold text-accent hover:underline">
+            {mode === 'login' ? t('auth.createAccountLink') : t('auth.signInLink')}
+          </button>
+        ) : (
+          <Link href={otherHref} className="font-bold text-accent hover:underline">
+            {mode === 'login' ? t('auth.createAccountLink') : t('auth.signInLink')}
+          </Link>
+        )}
       </p>
     </div>
   );

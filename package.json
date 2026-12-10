@@ -16,8 +16,10 @@
     "airports:build": "node scripts/build-airports.mjs"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@supabase/ssr": "^0.12.5",
     "@supabase/supabase-js": "^2.107.0",
+    "@types/three": "^0.187.0",
     "framer-motion": "^15.0.2",
     "mapbox-gl": "^3.27.0",
     "next": "^16.4.5",
@@ -25,6 +27,7 @@
     "react-dom": "^19.2.0",
     "resend": "^4.0.1",
     "server-only": "^0.0.1",
+    "three": "^0.187.0",
     "web-push": "^3.6.7"
   },
   "devDependencies": {
