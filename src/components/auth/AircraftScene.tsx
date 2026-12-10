@@ -17,6 +17,12 @@ function subscribe(): () => void {
 
 function getSnapshot(): boolean {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  // Touch devices skip the continuous WebGL animation: it would run right
+  // alongside the live map's own WebGL context (also animating underneath
+  // the gate), which is real, ongoing CPU/GPU cost on weaker mobile
+  // hardware for a purely decorative backdrop. The static art below already
+  // covers this case well.
+  if (window.matchMedia('(pointer: coarse)').matches) return false;
   try {
     const canvas = document.createElement('canvas');
     return Boolean(canvas.getContext('webgl') ?? canvas.getContext('webgl2'));

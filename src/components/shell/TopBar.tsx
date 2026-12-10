@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useNow } from '@/hooks/useNow';
 import { useLocale } from '@/lib/i18n/useLocale';
-import { formatZulu } from '@/lib/units';
+import { formatLocalTime, formatZulu } from '@/lib/units';
 
 import { useAuth } from '../providers/AuthProvider';
 import { buttonClass } from '../ui/Button';
@@ -25,6 +25,17 @@ function ZuluClock() {
       <span className="text-2xs text-ink-3">UTC</span>
       <time className="tabular font-mono text-sm text-ink" suppressHydrationWarning>
         {now !== null ? formatZulu(Math.floor(now / 1000)) : '--:--:--Z'}
+      </time>
+    </div>
+  );
+}
+
+function LocalClock() {
+  const now = useNow(30_000);
+  return (
+    <div className="flex items-baseline gap-1.5 lg:hidden" title="Your local time">
+      <time className="tabular font-mono text-sm text-ink" suppressHydrationWarning>
+        {now !== null ? formatLocalTime(Math.floor(now / 1000)) : '--:--'}
       </time>
     </div>
   );
@@ -147,11 +158,14 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         </kbd>
       </button>
 
-      <div className="ml-auto flex shrink-0 items-center gap-3">
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
+        <LocalClock />
         <ZuluClock />
         <StatusPill />
         <LanguageSwitcher />
-        <SoundToggle />
+        <div className="hidden sm:block">
+          <SoundToggle />
+        </div>
         <ThemeToggle />
         <UserMenu />
       </div>

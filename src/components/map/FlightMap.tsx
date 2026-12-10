@@ -54,8 +54,14 @@ export interface FlightMapProps {
 /** Below this zoom the view is treated as "the whole world". */
 const GLOBAL_ZOOM = 3.2;
 const VIEWPORT_PADDING = 0.15;
-/** How often markers are advanced between data updates. */
+/**
+ * How often markers are advanced between data updates. Phones re-tick the
+ * full aircraft feature collection less often than desktop (same data, just
+ * less CPU spent redrawing it) since this runs continuously in the
+ * background for as long as the map is open.
+ */
 const MOTION_INTERVAL_MS = 1000;
+const MOTION_INTERVAL_MOBILE_MS = 2500;
 const SELECT_ZOOM = 6.5;
 const AIRPORT_ZOOM = 8.5;
 
@@ -366,12 +372,13 @@ export default function FlightMap(props: FlightMapProps) {
 
     render();
     if (!smoothMotion) return;
-    const interval = window.setInterval(render, MOTION_INTERVAL_MS);
+    const interval = window.setInterval(render, isDesktop ? MOTION_INTERVAL_MS : MOTION_INTERVAL_MOBILE_MS);
     return () => window.clearInterval(interval);
   }, [
     readyMap,
     aircraft,
     timing,
+    isDesktop,
     selectedAircraft,
     track,
     smoothMotion,

@@ -193,6 +193,21 @@ export function formatZuluShort(unixSeconds: number): string {
   return `${utcShortTime.format(new Date(unixSeconds * 1000))}Z`;
 }
 
+// No `timeZone` option: resolves to the browser's own timezone, which is a
+// more reliable (and privacy-friendlier) way to show "local time" than an
+// IP-geolocation lookup — it needs no external service, works instantly, and
+// isn't thrown off by VPNs or imprecise IP-to-location databases.
+const localTime = new Intl.DateTimeFormat(undefined, {
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+/** The visitor's own local time, e.g. "9:32:07 PM" in their system locale/timezone. */
+export function formatLocalTime(unixSeconds: number): string {
+  return localTime.format(new Date(unixSeconds * 1000));
+}
+
 export function formatUtcDate(unixSeconds: number): string {
   return utcDate.format(new Date(unixSeconds * 1000));
 }
