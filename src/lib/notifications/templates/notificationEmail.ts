@@ -54,7 +54,7 @@ export function renderNotificationEmailHtml(notification: NotificationRow): stri
             <tr>
               <td style="padding:24px 28px 0;">
                 <p style="margin:0;color:${COLORS.cyan};font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
-                  AeroTrack
+                  ARCTIC GLASS
                 </p>
               </td>
             </tr>
@@ -81,7 +81,7 @@ export function renderNotificationEmailHtml(notification: NotificationRow): stri
             <tr>
               <td style="padding:24px 28px 28px;">
                 <a href="${escapeHtml(link)}" style="display:inline-block;background:${COLORS.blue};color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:8px;">
-                  Open AeroTrack
+                  Open ARCTIC GLASS
                 </a>
               </td>
             </tr>

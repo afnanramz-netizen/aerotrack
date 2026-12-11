@@ -95,7 +95,7 @@ export function EmbedModal({ aircraft, onClose }: { aircraft: Aircraft; onClose:
               height={dimensions.height}
               loading="lazy"
               style={{ border: 0, borderRadius: 16, maxWidth: '100%' }}
-              title="AeroTrack aircraft tracker preview"
+              title="ARCTIC GLASS aircraft tracker preview"
             />
           </div>
 

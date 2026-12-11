@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <p>
             <span className="font-bold text-ink">Location (only if you turn on proximity alerts).</span> If
             you enable &quot;notify me when a flight is near me,&quot; your browser shares your device&apos;s
-            location with us while AeroTrack is open, and we store your last known latitude, longitude, and
+            location with us while ARCTIC GLASS is open, and we store your last known latitude, longitude, and
             accuracy so a scheduled job can check it against live traffic. This is off by default and you can
             turn it off at any time in Watch Alert settings, which stops future location updates.
           </p>
@@ -45,12 +45,12 @@ export default function PrivacyPage() {
           <p>
             We don&apos;t run advertising trackers or sell your personal information. We don&apos;t share your
             account details, saved content, or location with third parties except the service providers
-            described below, each of which only processes data on our behalf to run AeroTrack.
+            described below, each of which only processes data on our behalf to run ARCTIC GLASS.
           </p>
         </Section>
 
         <Section title="3. Service providers we use">
-          <p>AeroTrack is built on a small number of third-party services, each handling a specific job:</p>
+          <p>ARCTIC GLASS is built on a small number of third-party services, each handling a specific job:</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>
               <span className="font-bold text-ink">Supabase</span> — authentication and our database. Your
@@ -102,13 +102,13 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="7. Children">
-          <p>AeroTrack is not directed at children under 13, and we don&apos;t knowingly collect their data.</p>
+          <p>ARCTIC GLASS is not directed at children under 13, and we don&apos;t knowingly collect their data.</p>
         </Section>
 
         <Section title="8. Changes to this policy">
           <p>
             If we make a meaningful change to how we handle your data, we&apos;ll update the effective date
-            above. Continued use of AeroTrack after a change means you accept the updated policy.
+            above. Continued use of ARCTIC GLASS after a change means you accept the updated policy.
           </p>
         </Section>
 
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
           </Link>
           {' · '}
           <Link href="/" className="font-bold text-accent hover:underline">
-            Back to AeroTrack
+            Back to ARCTIC GLASS
           </Link>
         </p>
       </div>

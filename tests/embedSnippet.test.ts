@@ -10,7 +10,7 @@ describe('buildEmbedSnippet', () => {
     const snippet = buildEmbedSnippet({ ...BASE, theme: 'dark', size: 'standard' });
     assert.equal(
       snippet,
-      '<iframe src="https://aerotrack.example/embed/aircraft/4b1814?theme=dark&size=standard&refresh=30" width="400" height="280" loading="lazy" style="border:0;border-radius:16px;" title="AeroTrack aircraft tracker"></iframe>',
+      '<iframe src="https://aerotrack.example/embed/aircraft/4b1814?theme=dark&size=standard&refresh=30" width="400" height="280" loading="lazy" style="border:0;border-radius:16px;" title="ARCTIC GLASS aircraft tracker"></iframe>',
     );
   });
 

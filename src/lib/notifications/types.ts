@@ -64,7 +64,7 @@ export interface PushSubscriptionRow {
 
 /**
  * The signed-in user's last known device location, kept fresh by the
- * browser (via the Geolocation API) whenever AeroTrack is open. There is no
+ * browser (via the Geolocation API) whenever ARCTIC GLASS is open. There is no
  * true background location access from a website, so the monitoring job
  * checks against this last-known point even when the app itself is closed.
  */

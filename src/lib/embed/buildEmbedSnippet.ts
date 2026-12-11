@@ -56,5 +56,5 @@ export function buildEmbedUrl(options: EmbedSnippetOptions): string {
 export function buildEmbedSnippet(options: EmbedSnippetOptions): string {
   const url = buildEmbedUrl(options);
   const { width, height } = EMBED_SIZES[options.size];
-  return `<iframe src="${url}" width="${width}" height="${height}" loading="lazy" style="border:0;border-radius:16px;" title="AeroTrack aircraft tracker"></iframe>`;
+  return `<iframe src="${url}" width="${width}" height="${height}" loading="lazy" style="border:0;border-radius:16px;" title="ARCTIC GLASS aircraft tracker"></iframe>`;
 }

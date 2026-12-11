@@ -153,7 +153,7 @@ export function EmbedWidget({ icao24, theme, size, refreshSeconds, mapboxToken, 
           className="font-bold hover:underline"
           style={{ color: 'var(--ew-accent)' }}
         >
-          AeroTrack
+          ARCTIC GLASS
         </a>
       </footer>
     </div>

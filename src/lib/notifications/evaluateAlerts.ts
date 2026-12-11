@@ -128,7 +128,7 @@ export function evaluateAirportAlert(
 /**
  * Evaluates "notify me when a flight is near me" against the user's last
  * known device location. There is no true background location access from a
- * website, so `location` may be stale if the user hasn't had AeroTrack open
+ * website, so `location` may be stale if the user hasn't had ARCTIC GLASS open
  * recently — that is an accepted, documented limitation, not a bug.
  */
 export function evaluateProximityAlert(location: UserLocation, aircraftList: Aircraft[], nowMs: number): AlertDecision | null {

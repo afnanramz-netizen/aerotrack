@@ -23,7 +23,7 @@ function distanceMeters(lat1: number, lon1: number, lat2: number, lon2: number):
 
 /**
  * Keeps the server's record of "where this user last was" fresh, so the
- * scheduled monitoring job can evaluate proximity alerts even when AeroTrack
+ * scheduled monitoring job can evaluate proximity alerts even when ARCTIC GLASS
  * itself isn't open (there is no true background location access from a
  * website — this is a best-effort "last known location", refreshed whenever
  * the app happens to be open in the foreground with permission granted).

@@ -139,11 +139,11 @@ export function WatchAlertSettingsView() {
 
         <Section
           title="Nearby aircraft"
-          description="Notify me whenever any aircraft comes within 10 km of my last known location, even when AeroTrack isn't open."
+          description="Notify me whenever any aircraft comes within 10 km of my last known location, even when ARCTIC GLASS isn't open."
         >
           <Switch
             label="Nearby aircraft alerts"
-            description="Uses your device's location (with permission) to keep a last-known position on file, which the scheduled monitoring job checks even when the app is closed. There's no true background GPS tracking from a website, so this reflects wherever you last had AeroTrack open, not a live position."
+            description="Uses your device's location (with permission) to keep a last-known position on file, which the scheduled monitoring job checks even when the app is closed. There's no true background GPS tracking from a website, so this reflects wherever you last had ARCTIC GLASS open, not a live position."
             checked={preferences?.proximityAlertsEnabled ?? false}
             disabled={saving}
             onChange={enableProximityAlerts}

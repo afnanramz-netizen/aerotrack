@@ -1,4 +1,4 @@
-# AEROTRACK
+# ARCTIC GLASS
 
 Live flight tracking on data from the OpenSky Network: an interactive world map with
 aircraft markers, a flight panel with flight-deck style instruments, traffic statistics,
@@ -17,7 +17,7 @@ cp .env.example .env.local   # then fill it in, see "Configuration"
 npm run dev                  # http://localhost:3000
 ```
 
-AEROTRACK starts with an empty `.env.local` too. Each missing integration degrades on its own:
+ARCTIC GLASS starts with an empty `.env.local` too. Each missing integration degrades on its own:
 
 | Missing | What happens |
 | --- | --- |
@@ -35,16 +35,16 @@ All settings live in `.env.local` (git-ignored). `.env.example` documents each o
 2. Create an **API client** and copy its client id and client secret.
 3. Set `OPENSKY_CLIENT_ID` and `OPENSKY_CLIENT_SECRET`.
 
-OpenSky no longer accepts username and password. AEROTRACK uses the OAuth2 client-credentials
+OpenSky no longer accepts username and password. ARCTIC GLASS uses the OAuth2 client-credentials
 flow: the server exchanges the client id and secret for a bearer token (valid 30 minutes),
 caches it, refreshes it before expiry, and retries once if OpenSky answers 401.
 
 These two variables have no `NEXT_PUBLIC_` prefix on purpose, and they are read in exactly one
 file (`src/lib/server/opensky.ts`, guarded by `server-only`). The browser only ever calls
-AEROTRACK's own `/api/*` routes.
+ARCTIC GLASS's own `/api/*` routes.
 
 **Terms of use.** OpenSky offers its live API for research and non-commercial purposes. To run
-AEROTRACK as a commercial product you need to contact OpenSky for a commercial data licence,
+ARCTIC GLASS as a commercial product you need to contact OpenSky for a commercial data licence,
 or point the data layer at another provider.
 
 ### 2. Mapbox (public token)
@@ -68,7 +68,7 @@ A `pk.` token is designed to be used in the browser. Never put a secret `sk.` to
    `http://localhost:3000`) and add `http://localhost:3000/auth/callback` to the redirect URLs.
    Add your production URLs the same way when you deploy.
 
-The secret / `service_role` key is not used anywhere in AEROTRACK. Do not add it.
+The secret / `service_role` key is not used anywhere in ARCTIC GLASS. Do not add it.
 
 Optional: if you prefer token-hash confirmation links, change the "Confirm signup" email
 template link to `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`. The
@@ -126,7 +126,7 @@ Browser ──> /api/flights, /api/flights/search, /api/flights/:id/track ...   
 
 ### Spending OpenSky credits carefully
 
-OpenSky meters the API in credits, and a state query costs more the larger the area. AEROTRACK:
+OpenSky meters the API in credits, and a state query costs more the larger the area. ARCTIC GLASS:
 
 - asks only for the area on screen once you zoom in, snapped to a grid so nearby viewports
   share one cache entry;

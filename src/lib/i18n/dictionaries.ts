@@ -117,7 +117,7 @@ const en: Dictionary = {
   'auth.passwordStrengthFair': 'Fair',
   'auth.passwordStrengthStrong': 'Strong',
   'auth.gateWelcomeMessage':
-    'Welcome to AeroTrack. Please sign in or create an account to access live aviation intelligence.',
+    'Welcome to ARCTIC GLASS. Please sign in or create an account to access live aviation intelligence.',
   'auth.gateSubtitle': 'Sign in or create an account to unlock live aviation intelligence.',
   'auth.forgotPasswordTitle': 'Reset your password',
   'auth.forgotPasswordIntro': "Enter your email and we'll send you a link to reset your password.",
@@ -182,7 +182,7 @@ const zh: Dictionary = {
   'auth.passwordStrengthWeak': '弱',
   'auth.passwordStrengthFair': '一般',
   'auth.passwordStrengthStrong': '强',
-  'auth.gateWelcomeMessage': '欢迎来到 AeroTrack。请登录或创建账户以访问实时航空情报。',
+  'auth.gateWelcomeMessage': '欢迎来到 ARCTIC GLASS。请登录或创建账户以访问实时航空情报。',
   'auth.gateSubtitle': '登录或创建账户以解锁实时航空情报。',
   'auth.forgotPasswordTitle': '重置密码',
   'auth.forgotPasswordIntro': '输入您的电子邮箱，我们将发送重置密码的链接。',
@@ -248,7 +248,7 @@ const it: Dictionary = {
   'auth.passwordStrengthFair': 'Discreta',
   'auth.passwordStrengthStrong': 'Forte',
   'auth.gateWelcomeMessage':
-    "Benvenuto su AeroTrack. Accedi o crea un account per accedere all'intelligence aeronautica in tempo reale.",
+    "Benvenuto su ARCTIC GLASS. Accedi o crea un account per accedere all'intelligence aeronautica in tempo reale.",
   'auth.gateSubtitle': "Accedi o crea un account per sbloccare l'intelligence aeronautica in tempo reale.",
   'auth.forgotPasswordTitle': 'Reimposta la password',
   'auth.forgotPasswordIntro': 'Inserisci la tua email e ti invieremo un link per reimpostare la password.',
@@ -315,7 +315,7 @@ const fr: Dictionary = {
   'auth.passwordStrengthFair': 'Moyen',
   'auth.passwordStrengthStrong': 'Fort',
   'auth.gateWelcomeMessage':
-    'Bienvenue sur AeroTrack. Connectez-vous ou créez un compte pour accéder au renseignement aéronautique en temps réel.',
+    'Bienvenue sur ARCTIC GLASS. Connectez-vous ou créez un compte pour accéder au renseignement aéronautique en temps réel.',
   'auth.gateSubtitle': 'Connectez-vous ou créez un compte pour débloquer le renseignement aéronautique en temps réel.',
   'auth.forgotPasswordTitle': 'Réinitialiser votre mot de passe',
   'auth.forgotPasswordIntro': 'Entrez votre e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.',
@@ -381,7 +381,7 @@ const pt: Dictionary = {
   'auth.passwordStrengthFair': 'Razoável',
   'auth.passwordStrengthStrong': 'Forte',
   'auth.gateWelcomeMessage':
-    'Bem-vindo ao AeroTrack. Entre ou crie uma conta para acessar a inteligência de aviação em tempo real.',
+    'Bem-vindo ao ARCTIC GLASS. Entre ou crie uma conta para acessar a inteligência de aviação em tempo real.',
   'auth.gateSubtitle': 'Entre ou crie uma conta para desbloquear a inteligência de aviação em tempo real.',
   'auth.forgotPasswordTitle': 'Redefinir sua senha',
   'auth.forgotPasswordIntro': 'Digite seu e-mail e enviaremos um link para redefinir sua senha.',
@@ -447,7 +447,7 @@ const nl: Dictionary = {
   'auth.passwordStrengthFair': 'Redelijk',
   'auth.passwordStrengthStrong': 'Sterk',
   'auth.gateWelcomeMessage':
-    'Welkom bij AeroTrack. Log in of maak een account aan om toegang te krijgen tot live luchtvaartinformatie.',
+    'Welkom bij ARCTIC GLASS. Log in of maak een account aan om toegang te krijgen tot live luchtvaartinformatie.',
   'auth.gateSubtitle': 'Log in of maak een account aan om live luchtvaartinformatie te ontgrendelen.',
   'auth.forgotPasswordTitle': 'Wachtwoord opnieuw instellen',
   'auth.forgotPasswordIntro': 'Voer je e-mailadres in en we sturen je een link om je wachtwoord opnieuw in te stellen.',
@@ -513,7 +513,7 @@ const ru: Dictionary = {
   'auth.passwordStrengthFair': 'Средний',
   'auth.passwordStrengthStrong': 'Надёжный',
   'auth.gateWelcomeMessage':
-    'Добро пожаловать в AeroTrack. Войдите или создайте аккаунт, чтобы получить доступ к авиационной информации в реальном времени.',
+    'Добро пожаловать в ARCTIC GLASS. Войдите или создайте аккаунт, чтобы получить доступ к авиационной информации в реальном времени.',
   'auth.gateSubtitle': 'Войдите или создайте аккаунт, чтобы разблокировать авиационную информацию в реальном времени.',
   'auth.forgotPasswordTitle': 'Сброс пароля',
   'auth.forgotPasswordIntro': 'Введите свой адрес электронной почты, и мы отправим вам ссылку для сброса пароля.',
