@@ -3,7 +3,6 @@
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
-import { useAuth } from '../providers/AuthProvider';
 import { CommandSearch } from '../search/CommandSearch';
 import { PageFade } from '../ui/motion';
 import { DataBanner } from './DataBanner';
@@ -16,18 +15,12 @@ import { TopBar } from './TopBar';
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { user, configured } = useAuth();
-  // `inert` on AuthGate's wrapper blocks pointer/focus on this subtree, but
-  // not this document-level shortcut registered from within it — guard it
-  // directly so a locked-out visitor can't pop the search dialog open.
-  const locked = configured && user === null;
   const [searchOpen, setSearchOpen] = useState(false);
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (locked) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         setSearchOpen((value) => !value);
@@ -44,7 +37,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [locked]);
+  }, []);
 
   return (
     <div className="flex h-dvh flex-col bg-night-900">
@@ -66,7 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
       <TabBar />
-      <CommandSearch open={searchOpen && !locked} onClose={closeSearch} />
+      <CommandSearch open={searchOpen} onClose={closeSearch} />
     </div>
   );
 }
